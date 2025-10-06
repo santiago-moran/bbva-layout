@@ -1,0 +1,341 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+body {
+    height: 100dvh;
+    background-color: rgb(26, 26, 140);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mobile {
+    height: 800px;
+    width: 400px;
+    border-radius: 30px;
+    box-shadow: 0 0 5px #000, 0 0 10px #ddd;
+    background-color: #111;
+    padding: 7px;
+    overflow-x: hidden;
+    position: relative;
+}
+.mobile__notifications-bar {
+    width: 100%;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    height: 35px;
+    background-color: rgb(17, 17, 106);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 15px;
+    font-size: 11px;
+}
+.notifications-bar__icons {
+    display: flex;
+    flex-grow: .1;
+    justify-content: space-evenly;
+}
+.notifications-bar__icons span {
+    font-size: 11px;
+}
+.icons__battery {
+    display: flex;
+    align-items: center;
+}
+.mobile__app {
+    height: calc(100% - 35px - 14px);
+    overflow-y: hidden;
+    background-color: #222;
+}
+.app__header {
+    background-color: rgb(17, 17, 106);
+    font-size: 14px;
+}
+.header__navbar {
+    display: flex;
+    justify-content: end;
+}
+.navbar__items {
+    display: flex;
+    width: 65%;
+    justify-content: space-between;
+    align-items: center;
+    height: 45px;
+    padding: 0 10px; 
+}
+.items__menu-icon {
+    cursor: pointer;
+    padding: 5px;
+    transition: background .5s;
+}
+.items__menu-icon:hover {
+    background-color: rgba(26, 26, 140, .3);
+}
+.check-menu {
+    display: none;
+}
+.navbar__menu {
+    height: calc(100% - 35px - 14px); /* LE RESTAMOS LA ALTURA DE LA BARRA DE NOTIFICACIONES Y EL PADDING DEL MOBILE*/
+    border-bottom-right-radius: 25px;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+    width: 65%;
+    background-color: rgb(6, 6, 22);
+    position: absolute;
+    overflow-x: hidden;
+    padding: 20px 10px;
+    transform: translateX(285px);
+    transition: transform .5s;
+    z-index: 20;
+}
+.header__navbar:has(.check-menu:checked) .navbar__menu {
+    transform: translateX(0);
+}
+.navbar__close-menu {
+    position: absolute;
+    height: calc(100% - 35px - 14px);
+    width: calc(100% - 14px);
+    top: 42px;
+    right: 0;
+    left: 0;
+    margin: auto;
+    visibility: hidden;
+    opacity: 0;
+    display: inline-block;
+    z-index: 10;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    background-color: rgba(138, 138, 241, .2);
+    transition: opacity .5s;
+}
+.header__navbar:has(.check-menu:checked) .navbar__close-menu {
+    visibility: visible;
+    opacity: 1;
+}
+.menu__header {
+    padding: 0 0 20px 10px;
+}
+.menu__header p, .main__items {
+    color: rgb(187, 187, 250);
+    font-weight: bold;
+}
+.menu__header p {
+    margin-top: 10px;
+    font-size: 12px;
+}
+.menu__main {
+    height: 590px;
+    overflow-y: auto;
+}
+.menu__main::-webkit-scrollbar, .app__main::-webkit-scrollbar {
+    width: 5px;
+    cursor: pointer;
+}
+.menu__main::-webkit-scrollbar-thumb, .app__main::-webkit-scrollbar-thumb {
+    background-color: rgba(138, 138, 241, .2);
+    cursor: pointer;
+}
+.app__main {
+    height: 580px;
+    overflow-y: auto;
+}
+.main__items {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 120%;
+    list-style: none;
+}
+.main__items span {
+    font-size: 22px;
+    margin-right: 15px;
+}
+.items__item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    font-size: 12px;
+    padding: 10px;
+    transition: background .5s;
+}
+.items__item:hover {
+    background-color: rgba(138, 138, 241, .1);
+}
+.menu__footer {
+    display: flex;
+    align-items: center;
+    color: rgb(255, 168, 6);
+    padding: 20px 0 0 10px;
+}
+.menu__footer span {
+    margin-right: 20px;
+}
+.header__header-menu {
+    padding: 15px;
+}
+.header-menu__menu-items {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    font-size: 11px;
+    text-align: center;
+}
+.main__accounts, .main__cards, .main__miles, .main__insurances, .main__hire {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.main__accounts {
+    background-color: rgb(17, 17, 106);
+}
+.accounts__box, .cards__box, .miles__box, .insurances__box, .hire__box {
+    background-color: #111;
+    width: 95%;
+    padding: 10px;
+    font-size: 11px;
+    position: relative;
+    top: 5px;
+}
+.box__header, .cards__header, .insurances-box__header {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.box__account, .box__card {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: solid .1px #444;
+    font-size: 13px;
+}
+.account__numOfAccount, .card__numOfCard, .box__numOfInsurance {
+    margin-top: 5px;
+    font-style: italic;
+}
+.account__type, .box__expense-analysis, .card__type, .miles__header p, .box-insurance__type {
+    color: rgb(187, 187, 250);
+}
+.account__balance, .card__balance, .box-insurance__fee {
+    font-size: 16px;
+    text-align: right;
+}
+.box__card:nth-of-type(3) {
+    border-bottom: none;
+}
+.main__cards, .main__miles, .main__insurances, .main__hire {
+    margin-top: 15px;
+}
+.dolar {
+    margin-top: 10px;
+    font-size: 12px;
+}
+.account__balance + p, .card__balance + p, .box-insurance__fee + p {
+    text-align: right;
+    color: #aaa;
+    margin-top: 5px;
+}
+.box__expense-analysis {
+    padding: 15px 0;
+    font-size: 13px;
+}
+.main__cards {
+    background-color: #222;
+}
+.card__img {
+    width: 60px;
+    height: 40px;
+    margin-top: 5px;
+}
+.card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.miles__header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px;
+    font-size: 11px;
+}
+.miles__header h3 {
+    color: #aaa;
+}
+.miles-box__header {
+    display: flex;
+}
+.miles-box__header span {
+    font-size: 17px;
+    margin-right: 5px;
+}
+.box__numOfMiles {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 5px 0;
+}
+.box__expiration {
+    font-style: italic;
+}
+.box-insurance__type {
+    font-size: 15px;
+    text-transform: uppercase;
+}
+.box-insurance__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+}
+.main__hire {
+    padding-bottom: 20px;
+}
+.hire__box {
+    text-align: center;
+    padding: 15px 5px;
+}
+.hire-box__icon {
+    color: rgb(187, 187, 250);
+    margin-bottom: 15px;
+}
+.hire-box__icon span {
+    margin-bottom: 5px;
+}
+.app__footer {
+    background-color: #111;
+    border-top: solid .1px #444;
+    display: flex;
+    justify-content: space-around;
+    width: calc(100% - 14px);
+    font-size: 10px;
+    text-align: center;
+    position: absolute;
+    bottom: 7px;
+    left: 7px;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+}
+.app__footer div {
+    padding: 10px;
+}
+.material-symbols-outlined {
+    font-variation-settings:
+    'FILL' 1,
+    'wght' 900,
+    'GRAD' 0,
+    'opsz' 48;
+    font-family: 'Material Symbols Outlined';
+}
+@keyframes hide {
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+    
+}
